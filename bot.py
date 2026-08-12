@@ -56,18 +56,14 @@ def start_health_server():
 # 2. Convert to Indian Standard Time (IST)
 def get_ist_time(candletime: int) -> str:
     dt_utc = datetime.fromtimestamp(candletime, tz=timezone.utc)
-    return dt_utc.astimezone(ZoneInfo("Asia/Kolkata")).timestamp()
-
-def fmt_time(epoch: int) -> str:
-    return datetime.fromtimestamp(epoch, tz=timezone.utc).strftime("%Y-%m-%d %H:%M:%S UTC")
-
+    return dt_utc.astimezone(ZoneInfo("Asia/Kolkata")).strftime("%Y-%m-%d %H:%M:%S IST")
 
 def entry_message(direction: str, candle_time: int, entry_price: float, sl: float) -> str:
     return (
-        f"🚀 <b>Bulliish Breakout Signal</b>\n"
+        f"🚀 <b>Entry Trade Signal</b>\n"
         f"<b>{direction} SIGNAL — SOL/USD (Delta India)</b>\n"
         f"Timeframe: {config.RESOLUTION}\n"
-        f"Signal candle close time: {fmt_time(get_ist_time(candle_time))}\n"
+        f"Signal candle close time: {get_ist_time(candle_time)}\n"
         f"Entry (approx, at -1 candle high): {entry_price}\n"
         f"Stop Loss: {sl}\n"
         f"Quantity: {config.QUANTITY} contracts\n"
@@ -79,18 +75,18 @@ def entry_message(direction: str, candle_time: int, entry_price: float, sl: floa
 
 def sl_message(direction: str, sl: float, candle_time: int) -> str:
     return (
-        f"🚀 <b>Bulliish Breakout Signal</b>\n"
+        f"🚀 <b>Stop Loss Trade Signal</b>\n"
         f"<b>STOP LOSS HIT — {direction} SOL/USD</b>\n"
         f"SL level: {sl}\n"
-        f"Candle time: {fmt_time(get_ist_time(candle_time))}"
+        f"Candle time: {get_ist_time(candle_time)}"
     )
 
 
 def target_message(direction: str, candle_time: int) -> str:
     return (
-        f"🚀 <b>Bulliish Breakout Signal</b>\n"
+        f"🚀 <b>Target Trade Signal</b>\n"
         f"<b>TARGET HIT — {direction} SOL/USD</b>\n"
-        f"Candle time: {fmt_time(get_ist_time(candle_time))}"
+        f"Candle time: {get_ist_time(candle_time)}"
     )
 
 
@@ -191,7 +187,7 @@ def main():
                         stop_order_id=stop_order_id,
                     )
                     send_message(entry_message(signal, c1.time, entry_price, sl))
-                    print(f"{signal} signal at {fmt_time(c1.time)}")
+                    print(f"{signal} signal at {get_ist_time(c1.time)}")
                     last_signal_candle_time = c1.time
 
         except Exception as e:

@@ -58,11 +58,11 @@ def _row_to_candle(row) -> Candle:
 
 def label_candles(df: pd.DataFrame, timeframe_minutes: int):
     """
-    Returns (c0, c1, c2, c0_is_forming) where c1 = '-1', c2 = '-2'.
+    Returns (c0, c1, c2, c3, c0_is_forming) where c1 = '-1', c2 = '-2', c3 = '-3'.
     c0 is the latest row and may still be an incomplete/forming candle.
     """
-    if len(df) < 3:
-        return None, None, None, None
+    if len(df) < 4:
+        return None, None, None, None, None
 
     period_seconds = timeframe_minutes * 60
     last_row = df.iloc[-1]
