@@ -30,10 +30,11 @@ class DeltaClient:
         (DNS resolution failures, connection resets, timeouts, etc.).
         Raises the last exception if all retries are exhausted.
         """
+        headers = {"Connection": "close"}  # avoid reusing a stale keep-alive connection
         last_exc = None
         for attempt in range(1, retries + 1):
             try:
-                resp = self.session.get(url, params=params, timeout=timeout)
+                resp = self.session.get(url, params=params, headers=headers, timeout=timeout)
                 resp.raise_for_status()
                 return resp
             except (requests.exceptions.ConnectionError,
