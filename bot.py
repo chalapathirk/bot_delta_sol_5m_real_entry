@@ -26,7 +26,7 @@ from waitress import serve
 import config
 from delta_client import DeltaClient
 from indicators import add_all_indicators
-from strategy_15m import label_candles, check_buy_signal, check_sell_signal, OpenTrade
+from strategy_5m import label_candles, check_buy_signal, check_sell_signal, OpenTrade
 from telegram_notifier import send_message
 
 # ---- health-check server (required for Render Web Service port detection) ----
